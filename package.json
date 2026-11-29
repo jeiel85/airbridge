@@ -1,6 +1,6 @@
 {
   "name": "airbridge-mac-android",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Simple, seamless web app to connect macOS and Android over local Wi-Fi",
   "scripts": {
     "setup": "cd server && npm install --ignore-scripts && cd ../frontend && npm install --ignore-scripts && npm run build",
@@ -19,4 +19,3 @@
   "author": "",
   "license": "Apache-2.0"
 }
-
