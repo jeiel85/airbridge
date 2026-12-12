@@ -30,6 +30,8 @@ if not exist "%SCRIPT_DIR%server\public\index.html" (
 REM Create silent background launcher in Startup folder
 echo Set WshShell = CreateObject("WScript.Shell") > "%VBS_FILE%"
 echo WshShell.CurrentDirectory = "%SCRIPT_DIR%" >> "%VBS_FILE%"
+REM Background service must not open a browser window at every login (matches macOS launchd AUTO_OPEN=false)
+echo WshShell.Environment("Process")("AUTO_OPEN") = "false" >> "%VBS_FILE%"
 echo WshShell.Run "node server\index.js", 0, False >> "%VBS_FILE%"
 
 echo [SUCCESS] AirBridge background service registered in Windows Startup folder:
